@@ -268,10 +268,10 @@
   background-color: var(--nb-panel);
 }
 
-/* Active item in the menu: green bar on the left */
+/* Active item in the menu: red bar on the left */
 .nav-menu a.active {
   background-color: var(--nb-panel);
-  box-shadow: inset 2px 0 0 var(--nb-accent);
+  box-shadow: inset 2px 0 0 #b42318;
 }
 
 .nav-socials-menu {
