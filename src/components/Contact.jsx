@@ -43,7 +43,12 @@ export default function Contact() {
       <div className="contact-bento">
         <div className="bento-card contact-card">
           <header className="contact-header">
+            <p className="contact-eyebrow">GET IN TOUCH</p>
             <h1 className="contact-title">Contact</h1>
+            <p className="contact-intro">
+              Have a question about security or a project? Send me a message and
+              I&apos;ll get back to you.
+            </p>
           </header>
 
           <div className="contact-body">
@@ -136,26 +141,29 @@ export default function Contact() {
             </form>
 
             {/* ---------- Links ---------- */}
-            <ul className="contact-links">
-              {CONTACTS.map(({ label, value, href, Icon }) => (
-                <li key={label}>
-                  <a
-                    className="contact-link"
-                    href={href}
-                    target={href.startsWith("mailto:") ? undefined : "_blank"}
-                    rel="noopener noreferrer"
-                  >
-                    <span className="contact-link__icon">
-                      <Icon size={20} />
-                    </span>
-                    <span className="contact-link__text">
-                      <small>{label}</small>
-                      <strong>{value}</strong>
-                    </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
+            <section className="contact-socials" aria-label="Social links">
+              <h2 className="contact-links-title">Find me online</h2>
+              <ul className="contact-links">
+                {CONTACTS.map(({ label, value, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      className="contact-link"
+                      href={href}
+                      target={href.startsWith("mailto:") ? undefined : "_blank"}
+                      rel="noopener noreferrer"
+                    >
+                      <span className="contact-link__icon">
+                        <Icon size={20} />
+                      </span>
+                      <span className="contact-link__text">
+                        <small>{label}</small>
+                        <strong>{value}</strong>
+                      </span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </section>
           </div>
         </div>
       </div>

@@ -518,7 +518,6 @@
   will-change: transform;
 }
 
-.tech-marquee:hover .tech-track,
 .tech-marquee:focus-within .tech-track {
   animation-play-state: paused;
 }

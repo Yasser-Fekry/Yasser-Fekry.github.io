@@ -169,25 +169,15 @@ const Hero = () => {
         <div className="bento-card bento-main">
 
           <p className="code-tag">
-            <span className="code-bracket">
-              {'<span>'}
-            </span>{' '}
-
-            Hello, I'm{' '}
-
             <span className="hero-name">
-              Yasser Fekry
-            </span>{' '}
-
-            <span className="code-bracket">
-              {'</span>'}
+              Hello, I'm <span className="hero-name__highlight">Yasser Fekry</span>.
             </span>
           </p>
 
           <h1 className="hero-title">
             a{' '}
             <span className="highlight-green">
-              {'{CS Student & Security Researcher}'}
+              {'CS Student & Security Researcher'}
             </span>{' '}
             &
             <br />
@@ -254,26 +244,16 @@ const Hero = () => {
 
           {/* Dynamic Quote */}
           <blockquote className="hero-quote">
-
-            <div
-              className="hero-quote__mark"
-              aria-hidden="true"
-            >
-              <Quote
-                size={20}
-                strokeWidth={2.5}
-              />
-
+            <div className="hero-quote__mark" aria-hidden="true">
+              <Quote size={20} strokeWidth={2.5} />
               <span className="hero-quote__bars">
                 <i />
                 <i />
               </span>
             </div>
-
             <p className="hero-quote__text">
               {quote}
             </p>
-
           </blockquote>
 
         </div>

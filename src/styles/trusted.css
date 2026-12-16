@@ -31,99 +31,90 @@
 .tc-header {
   display: flex;
   flex-direction: column;
-  align-items: center;
-  gap: 1rem;
+  align-items: flex-start;
+  gap: 0.8rem;
   margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
-  text-align: center;
+  text-align: left;
+}
+
+.tc-eyebrow {
+  margin: 0;
+  color: var(--accent-text);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
 }
 
 .tc-section .tc-title {
   margin: 0;
   color: var(--heading);
-  font-family: var(--font-mono);
-  font-size: clamp(1.5rem, 3.6vw, 2.4rem);
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.02em;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.06em;
 }
 
 .tc-section .tc-text {
-  max-width: 60ch;
+  max-width: 48ch;
   margin: 0;
-  color: var(--text-dim);
-  font-size: clamp(0.8rem, 1.6vw, 0.95rem);
-  line-height: 1.8;
-  text-wrap: balance;
+  color: var(--text);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.1rem, 2.4vw, 1.6rem);
+  font-weight: 650;
+  line-height: 1.4;
 }
 
-/* ---------- Marquee ---------- */
-.tc-marquee {
-  overflow: hidden;
-  /* soft fade on both edges */
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
-}
-
-.tc-track {
-  display: flex;
-  width: max-content;
-  animation: tc-scroll 30s linear infinite;
-}
-
-.tc-marquee:hover .tc-track {
-  animation-play-state: paused;
-}
-
-.tc-group {
-  display: flex;
-  flex: none;
-}
-
-@keyframes tc-scroll {
-  to { transform: translateX(-50%); }
+/* ---------- Platform links ---------- */
+.tc-platform-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(0.75rem, 2vw, 1.25rem);
 }
 
 .tc-logo {
-  flex: none;
   display: grid;
   place-items: center;
-  width: 240px;
-  height: 90px;
+  min-width: 0;
+  min-height: 112px;
   color: var(--heading);
-  opacity: 0.85;
-  transition: opacity 0.25s var(--ease, ease), transform 0.25s var(--ease, ease);
+  background: var(--panel-2);
+  border: 2px solid var(--heading);
+  box-shadow: 4px 4px 0 var(--heading);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
 .tc-logo:hover {
-  opacity: 1;
-  transform: scale(1.06);
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0 var(--heading);
 }
 
 .tc-logo img {
   width: auto;
-  height: 38px;
-  max-width: 170px;
+  height: 44px;
+  max-width: min(80%, 170px);
   object-fit: contain;
 }
 
-.tc-word {
-  font-size: 1.6rem;
-  font-weight: 700;
-  letter-spacing: -0.03em;
-  white-space: nowrap;
+.tc-logo[aria-label="HackerOne"],
+.tc-logo[aria-label="YesWeHack"] {
+  background: #111110;
 }
 
-.tc-word b { font-weight: 800; }
+@media (max-width: 760px) {
+  .tc-platform-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
 
 @media (max-width: 560px) {
   .tc-section { --_gap: 1rem; padding-bottom: 30px; }
-  .tc-card { padding: 1.25rem; border-radius: 10px; }
-  .tc-logo { width: 180px; height: 72px; }
-  .tc-logo img { height: 30px; }
-  .tc-word { font-size: 1.3rem; }
+  .tc-card { padding: 1.25rem; }
+  .tc-platform-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tc-logo { min-height: 84px; }
+  .tc-logo img { height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tc-track { animation: none; }
-  .tc-marquee { overflow-x: auto; }
+  .tc-logo { transition: none; }
 }

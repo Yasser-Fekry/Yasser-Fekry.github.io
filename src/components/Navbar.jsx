@@ -1,10 +1,8 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link, useLocation } from "react-router-dom";
-import { AlignLeft, X, Sun, Moon, Youtube, Linkedin, Github } from "lucide-react";
+import { Menu, X, Sun, Moon, Youtube, Linkedin, Github } from "lucide-react";
 import { FaXTwitter, FaTelegram } from "react-icons/fa6";
 import "../styles/navbar.css";
-
-const BRAND = "";
 
 // Shown in the center of the bar on desktop
 const NAV_LINKS = [
@@ -33,11 +31,11 @@ const SOCIALS = [
 ];
 
 const getInitialTheme = () => {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
-    return localStorage.getItem("theme") || "dark";
+    return localStorage.getItem("theme") || "light";
   } catch {
-    return "dark";
+    return "light";
   }
 };
 
@@ -130,13 +128,8 @@ export default function Navbar() {
           aria-expanded={isOpen}
           aria-controls="nav-menu"
         >
-          {isOpen ? <X size={20} aria-hidden="true" /> : <AlignLeft size={20} aria-hidden="true" />}
+          {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={22} aria-hidden="true" />}
         </button>
-
-        {/* Brand */}
-        <Link to="/" className="nav-brand">
-          {BRAND}
-        </Link>
 
         {/* Center links (desktop) */}
         <div className="nav-center">{NAV_LINKS.map((l) => renderLink(l))}</div>

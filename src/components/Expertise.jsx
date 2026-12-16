@@ -43,11 +43,9 @@ export default function Expertise() {
       <div className="expertise-bento">
         <div className="bento-card expertise-card">
           <header className="expertise-header">
-
-
+            <p className="expertise-eyebrow">CORE AREAS</p>
             <h2 id="expertise-title" className="expertise-title">
-
-              <span className="expertise-title-dim"> Cybersecurity-knowledge</span>
+              <span className="expertise-title-dim">Cybersecurity-knowledge</span>
             </h2>
           </header>
           <div className="expertise-grid">

@@ -15,8 +15,8 @@ function Home() {
     <>
       <Hero />
       <Stats />
-      <Expertise />
       <Skills />
+      <Expertise />
       <TrustedCompanies />
 
       {/* <About /> */}
