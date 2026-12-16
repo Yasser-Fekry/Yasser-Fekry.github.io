@@ -58,6 +58,7 @@ function parseFrontmatter(raw) {
 function toPlainText(markdown) {
   return markdown
     .replace(/```[\s\S]*?```/g, ' ')            // code blocks
+    .replace(/^[\t ]*(?:-{3,}|_{3,}|\*{3,})[\t ]*$/gm, ' ') // horizontal rules
     .replace(/`([^`]*)`/g, '$1')                // inline code
     .replace(/!\[[^\]]*\]\([^)]*\)/g, ' ')      // images
     .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')    // links -> label
