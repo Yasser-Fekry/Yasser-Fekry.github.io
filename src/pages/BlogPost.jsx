@@ -2,9 +2,10 @@
 import { useEffect, useMemo } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import ReactMarkdown from 'react-markdown';
-import { ArrowLeft } from 'lucide-react';
+import { ArrowLeft, CalendarDays } from 'lucide-react';
 import { getPostBySlug } from '../utils/mdLoader';
 import '../styles/blog.css';
+import '../styles/blog-page.css';
 
 
 const SITE_NAME = 'My-Blog';
@@ -28,7 +29,7 @@ function BackLink() {
   return (
     <Link
       to="/blog"
-      className="mb-8 inline-flex items-center gap-2 font-mono text-xs text-text-dim no-underline transition-colors hover:text-accent hover:no-underline"
+      className="blog-back"
     >
       <ArrowLeft size={16} aria-hidden="true" />
       Back to posts
@@ -65,26 +66,46 @@ export default function BlogPost() {
 
   if (!post) return <PostNotFound />;
 
-  // Only render the header if there is something to show in it
-  const hasHeader = Boolean(post.date || post.title);
+  const firstImageMatch = post.content.match(/!\[[^\]]*\]\(\s*<?([^)\s>]+)/);
+  const firstImageOffset = firstImageMatch?.index;
+  const hasHeader = Boolean(post.title || (post.date && !firstImageMatch));
+  const postMarkdownComponents = firstImageMatch && post.date
+    ? {
+        ...markdownComponents,
+        img: ({ node, ...imageProps }) => (
+          <>
+            <img {...imageProps} />
+            {node?.position?.start?.offset === firstImageOffset && (
+              <time
+                className="blog-post-date-card"
+                dateTime={new Date(post.timestamp).toISOString().slice(0, 10)}
+              >
+                <CalendarDays size={16} aria-hidden="true" />
+                <span>{post.date}</span>
+              </time>
+            )}
+          </>
+        ),
+      }
+    : markdownComponents;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
+    <main className="blog-post-page mx-auto max-w-3xl px-4 py-12 sm:px-6 lg:px-8">
       <BackLink />
 
       {hasHeader && (
-        <header className="mb-10 text-center">
-          {post.date && (
+        <header className="blog-post-header">
+          {post.date && !firstImageMatch && (
             <p className="mb-3 font-mono text-xs text-text-dim">{post.date}</p>
           )}
           {post.title && (
-            <h1 className="mb-0 text-3xl sm:text-4xl">{post.title}</h1>
+            <h1 className="blog-post-title">{post.title}</h1>
           )}
         </header>
       )}
 
       <article className="blog-content">
-        <ReactMarkdown components={markdownComponents}>{post.content}</ReactMarkdown>
+        <ReactMarkdown components={postMarkdownComponents}>{post.content}</ReactMarkdown>
       </article>
     </main>
   );
